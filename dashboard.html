@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Painel - ReservaJá</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🏢 Reserva Já</div>
+  <nav id="mainNav" class="nav"></nav>
+  <div class="user-box">
+    <span id="userName"></span>
+    <span id="userRole" class="badge"></span>
+    <button id="logoutBtn" class="btn-ghost">Sair</button>
+  </div>
+  <button id="menuToggle" class="menu-toggle">☰</button>
+</header>
+
+<div id="notifBar" class="notif-bar"></div>
+
+<main class="container">
+
+  <!-- Recursos (todos) -->
+  <section id="view-recursos" class="view">
+    <div class="section-head">
+      <h2>Recursos Disponíveis</h2>
+      <div class="filters">
+        <select id="filterType">
+          <option value="">Todos</option>
+          <option value="sala">Salas</option>
+          <option value="equipamento">Equipamentos</option>
+        </select>
+      </div>
+    </div>
+    <div id="resourceList" class="grid"></div>
+  </section>
+
+  <!-- Nova reserva -->
+  <section id="view-reservar" class="view hidden">
+    <h2>Nova Reserva</h2>
+    <form id="reservaForm" class="card form-card">
+      <label>Recurso</label>
+      <select id="resRecurso" required></select>
+      <label>Data</label>
+      <input type="date" id="resData" required/>
+      <div class="row">
+        <div>
+          <label>Início</label>
+          <input type="time" id="resInicio" required/>
+        </div>
+        <div>
+          <label>Fim</label>
+          <input type="time" id="resFim" required/>
+        </div>
+      </div>
+      <label>Motivo</label>
+      <input type="text" id="resMotivo" placeholder="Ex: Aula de Redes"/>
+      <button type="button" id="checkBtn" class="btn-ghost">Verificar Disponibilidade</button>
+      <button type="submit" class="btn-primary">Reservar</button>
+      <div id="reservaMsg" class="msg"></div>
+    </form>
+  </section>
+
+  <!-- Minhas reservas -->
+  <section id="view-minhas" class="view hidden">
+    <h2>Minhas Reservas</h2>
+    <div id="minhasReservas" class="list"></div>
+  </section>
+
+  <!-- Histórico -->
+  <section id="view-historico" class="view hidden">
+    <h2>Histórico de Reservas</h2>
+    <div id="historicoList" class="list"></div>
+  </section>
+
+  <!-- ADMIN: Gerir recursos -->
+  <section id="view-gerir" class="view hidden admin-only">
+    <h2>Gerir Salas e Equipamentos</h2>
+    <form id="recursoForm" class="card form-card">
+      <input type="hidden" id="recursoId"/>
+      <label>Nome</label>
+      <input type="text" id="recNome" required placeholder="Ex: Sala 3"/>
+      <label>Tipo</label>
+      <select id="recTipo">
+        <option value="sala">Sala</option>
+        <option value="equipamento">Equipamento</option>
+      </select>
+      <label>Descrição</label>
+      <input type="text" id="recDesc" placeholder="Capacidade, características..."/>
+      <div class="row">
+        <button type="submit" class="btn-primary">Salvar</button>
+        <button type="button" id="cancelRec" class="btn-ghost hidden">Cancelar</button>
+      </div>
+    </form>
+    <div id="adminRecursos" class="list"></div>
+  </section>
+
+  <!-- ADMIN: Todas as reservas -->
+  <section id="view-admin-reservas" class="view hidden admin-only">
+    <h2>Todas as Reservas</h2>
+    <div id="allReservas" class="list"></div>
+  </section>
+
+  <!-- ADMIN: Usuários -->
+  <section id="view-usuarios" class="view hidden admin-only">
+    <h2>Usuários Cadastrados</h2>
+    <div id="usersList" class="list"></div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
